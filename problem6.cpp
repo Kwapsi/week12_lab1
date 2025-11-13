@@ -1,0 +1,31 @@
+#include <iostream>
+using namespace std;
+
+void findMinMax(const int* arr, int size, int& minVal, int& maxVal) {
+    minVal = maxVal = *arr;
+    for (int i = 1; i < size; i++) {
+        if (*(arr + i) < minVal)
+            minVal = *(arr + i);
+        if (*(arr + i) > maxVal)
+            maxVal = *(arr + i);
+    }
+}
+int main() {
+    int size;
+    cout << "Enter number of elements: ";
+    cin >> size;
+
+    int arr[100];
+    cout << "Enter " << size << " integers: ";
+    for (int i = 0; i < size; i++) {
+        cin >> arr[i];
+    }
+
+    int minVal, maxVal;
+    findMinMax(arr, size, minVal, maxVal);
+
+    cout << "Minimum = " << minVal << endl;
+    cout << "Maximum = " << maxVal << endl;
+
+    return 0;
+}
